@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx                
+  namespace: argocd        
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/akashnamdeo/nginx.git   # --repo
+    targetRevision: HEAD
+    path: .                                  # --path
+  destination:
+    server: https://kubernetes.default.svc              # --dest-server
+    namespace: default                                  # --dest-namespace
+  syncPolicy:
+    automated:
+      prune: true            # Git se file hatayi to cluster se bhi hatao
+      selfHeal: true         # kisi ne manually badla to wapas Git jaisa karo
